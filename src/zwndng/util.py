@@ -1,4 +1,4 @@
-import fitz
+import pymupdf
 
 from babel.numbers import format_currency
 from num2words import num2words
@@ -41,13 +41,13 @@ def betragstext(betrag: float) -> str:
         return f"{euro_text} Euro"
 
 
-def add_font(page: fitz.Page) -> None:
+def add_font(page: pymupdf.Page) -> None:
     page.insert_font(fontname="FiraSans", fontfile=fira_regular_path())
     page.insert_font(fontname="FiraSans-Bold", fontfile=fira_bold_path())
     page.insert_font(fontname="FiraSans-Italic", fontfile=fira_italic_path())
 
 
-def add_common_data(page: fitz.Page) -> None:
+def add_common_data(page: pymupdf.Page) -> None:
     add_font(page)
 
     page.insert_text(

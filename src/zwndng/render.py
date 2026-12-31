@@ -3,8 +3,8 @@ from zwndng.util import *
 
 
 def sachzuwendung(sachzuwendung: Sachzuwendung) -> None:
-    document: fitz.Document = fitz.open(sach_pdf_path())
-    page: fitz.Page = document[0]
+    document: pymupdf.Document = pymupdf.open(sach_pdf_path())
+    page: pymupdf.Page = document[0]
 
     add_common_data(page)
 
@@ -154,14 +154,14 @@ def sachzuwendung(sachzuwendung: Sachzuwendung) -> None:
     )
 
     # ToDo: Keep aspect ratio
-    # img = fitz.Pixmap(ctx.config.unterschrift_bild)
+    # img = pymupdf.Pixmap(ctx.config.unterschrift_bild)
 
     # Unterschrift
     width = 80
     height = 44.48
 
     page.insert_image(
-        fitz.Rect(60 * mm, 243 * mm, 60 * mm + width, 243 * mm + height),
+        pymupdf.Rect(60 * mm, 243 * mm, 60 * mm + width, 243 * mm + height),
         filename=ctx.config.unterschrift_bild,
     )
 
@@ -172,8 +172,8 @@ def sachzuwendung(sachzuwendung: Sachzuwendung) -> None:
 
 
 def geldzuwendung(geldzuwendung: Geldzuwendung) -> None:
-    document: fitz.Document = fitz.open(geld_pdf_path())
-    page: fitz.Page = document[0]
+    document: pymupdf.Document = pymupdf.open(geld_pdf_path())
+    page: pymupdf.Page = document[0]
 
     add_common_data(page)
 
@@ -288,14 +288,14 @@ def geldzuwendung(geldzuwendung: Geldzuwendung) -> None:
     )
 
     # ToDo: Keep aspect ratio
-    # img = fitz.Pixmap(ctx.config.unterschrift_bild)
+    # img = pymupdf.Pixmap(ctx.config.unterschrift_bild)
 
     # Unterschrift
     width = 80
     height = 44.48
 
     page.insert_image(
-        fitz.Rect(60 * mm, 233 * mm, 60 * mm + width, 233 * mm + height),
+        pymupdf.Rect(60 * mm, 233 * mm, 60 * mm + width, 233 * mm + height),
         filename=ctx.config.unterschrift_bild,
     )
 
@@ -306,8 +306,8 @@ def geldzuwendung(geldzuwendung: Geldzuwendung) -> None:
 
 
 def sammelzuwendung(sammelzuwendung: Sammelzuwendung) -> None:
-    document: fitz.Document = fitz.open(sammel_pdf_path())
-    summary_page: fitz.Page = document[0]
+    document: pymupdf.Document = pymupdf.open(sammel_pdf_path())
+    summary_page: pymupdf.Page = document[0]
 
     add_common_data(summary_page)
 
@@ -381,7 +381,7 @@ def sammelzuwendung(sammelzuwendung: Sammelzuwendung) -> None:
     )
 
     # Einzelspenden
-    detail_page: fitz.Page = document[1]
+    detail_page: pymupdf.Page = document[1]
     add_font(detail_page)
     gesamtsumme: float = 0
 
@@ -458,14 +458,14 @@ def sammelzuwendung(sammelzuwendung: Sammelzuwendung) -> None:
     )
 
     # ToDo: Keep aspect ratio
-    # img = fitz.Pixmap(ctx.config.unterschrift_bild)
+    # img = pymupdf.Pixmap(ctx.config.unterschrift_bild)
 
     # Unterschrift
     width = 80
     height = 44.48
 
     summary_page.insert_image(
-        fitz.Rect(60 * mm, 230 * mm, 60 * mm + width, 230 * mm + height),
+        pymupdf.Rect(60 * mm, 230 * mm, 60 * mm + width, 230 * mm + height),
         filename=ctx.config.unterschrift_bild,
     )
 

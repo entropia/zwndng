@@ -1,5 +1,6 @@
 from dataclasses import dataclass
-from dataclass_wizard import JSONWizard, Pattern
+from dataclass_wizard import JSONWizard
+from dataclass_wizard.patterns import DatePattern
 from datetime import date
 from typing import Annotated, Literal
 
@@ -12,7 +13,7 @@ class Spender:
 
 @dataclass
 class Geld:
-    datum: Annotated[date, Pattern("%y-%m-%d")]
+    datum: Annotated[date, DatePattern("%y-%m-%d")]
     art: Literal["Geldzuwendung", "Mitgliedsbeitrag"]
     verzicht: bool
     betrag: float
@@ -27,14 +28,14 @@ class Geldzuwendung(JSONWizard, key_case="SNAKE"):
 @dataclass
 class Sammelzuwendung(JSONWizard, key_case="SNAKE"):
     geld: list[Geld]
-    zeitraum_beginn: Annotated[date, Pattern("%y-%m-%d")]
-    zeitraum_ende: Annotated[date, Pattern("%y-%m-%d")]
+    zeitraum_beginn: Annotated[date, DatePattern("%y-%m-%d")]
+    zeitraum_ende: Annotated[date, DatePattern("%y-%m-%d")]
     spender: Spender
 
 
 @dataclass
 class Sache:
-    datum: Annotated[date, Pattern("%y-%m-%d")]
+    datum: Annotated[date, DatePattern("%y-%m-%d")]
     wert: float
     wertermittlung: bool
     privatvermögen: bool

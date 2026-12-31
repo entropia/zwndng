@@ -1,12 +1,12 @@
 from pathlib import Path
 
-from dataclass_wizard import YAMLWizard
+from dataclass_wizard.mixins.yaml import YAMLWizard
 from dataclasses import dataclass
 from typing import Optional, TextIO
 
 
 @dataclass
-class Config(YAMLWizard, key_transform="SNAKE"):
+class Config(YAMLWizard, dump_case="SNAKE"):
     vereinsname: str
     adresse: str
     steuernummer: str

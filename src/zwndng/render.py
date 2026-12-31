@@ -161,7 +161,7 @@ def sachzuwendung(sachzuwendung: Sachzuwendung) -> None:
     height = 44.48
 
     page.insert_image(
-        fitz.Rect(50 * mm, 243 * mm, 50 * mm + width, 243 * mm + height),
+        fitz.Rect(60 * mm, 243 * mm, 60 * mm + width, 243 * mm + height),
         filename=ctx.config.unterschrift_bild,
     )
 
@@ -295,7 +295,7 @@ def geldzuwendung(geldzuwendung: Geldzuwendung) -> None:
     height = 44.48
 
     page.insert_image(
-        fitz.Rect(50 * mm, 233 * mm, 50 * mm + width, 233 * mm + height),
+        fitz.Rect(60 * mm, 233 * mm, 60 * mm + width, 233 * mm + height),
         filename=ctx.config.unterschrift_bild,
     )
 
@@ -465,7 +465,7 @@ def sammelzuwendung(sammelzuwendung: Sammelzuwendung) -> None:
     height = 44.48
 
     summary_page.insert_image(
-        fitz.Rect(50 * mm, 230 * mm, 50 * mm + width, 230 * mm + height),
+        fitz.Rect(60 * mm, 230 * mm, 60 * mm + width, 230 * mm + height),
         filename=ctx.config.unterschrift_bild,
     )
 

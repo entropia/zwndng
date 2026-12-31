@@ -16,13 +16,13 @@ mm: float = 72 / 25.4
 def today() -> str:
     from datetime import datetime
 
-    return datetime.now().strftime("%d.%m.%Y")
+    return datetime.now().strftime("%d.%m.%Y %H:%M:%S")
 
 
 def today_file() -> str:
     from datetime import datetime
 
-    return datetime.now().strftime("%Y_%m_%d")
+    return datetime.now().strftime("%Y_%m_%dT%H_%M")
 
 
 def betragstext(betrag: float) -> str:
